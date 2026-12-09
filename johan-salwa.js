@@ -135,3 +135,41 @@ photoDialog.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") showPhoto(photoIndex - 1);
   if (event.key === "ArrowRight") showPhoto(photoIndex + 1);
 });
+
+const shareButton = document.querySelector("#bagikan-undangan");
+const shareDialog = document.querySelector("#dialog-bagikan");
+const shareName = document.querySelector("#nama-penerima");
+const shareLink = document.querySelector("#tautan-undangan");
+const shareStatus = document.querySelector("#status-bagikan");
+const shareWhatsApp = document.querySelector("#kirim-whatsapp");
+
+function updateShareLink() {
+  const inviteUrl = new URL(location.pathname, location.origin);
+  const recipient = shareName.value.trim();
+  if (recipient) inviteUrl.searchParams.set("to", recipient);
+  shareLink.value = inviteUrl.href;
+
+  const whatsAppUrl = new URL("https://wa.me/");
+  whatsAppUrl.searchParams.set("text", "Undangan pernikahan Johan & Salwa\n" + inviteUrl.href);
+  shareWhatsApp.href = whatsAppUrl.href;
+  shareStatus.textContent = "";
+}
+
+shareButton.hidden = false;
+shareButton.addEventListener("click", () => {
+  shareName.value = "";
+  updateShareLink();
+  shareDialog.showModal();
+});
+shareName.addEventListener("input", updateShareLink);
+
+document.querySelector("#salin-undangan").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(shareLink.value);
+    shareStatus.textContent = "Link sudah disalin.";
+  } catch {
+    shareLink.focus();
+    shareLink.select();
+    shareStatus.textContent = "Link dipilih. Salin dari kolom di atas.";
+  }
+});
