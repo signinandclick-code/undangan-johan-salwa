@@ -304,6 +304,15 @@ main {
 .gift summary::-webkit-details-marker { display: none; }
 .gift details p { margin-top: 1rem; }
 .gift details[open] summary span { transform: rotate(180deg); }
+.gift-options { display: grid; justify-items: center; gap: .75rem; }
+.gift-options details { width: 100%; }
+.gift-account {
+  display: grid; justify-items: center; gap: .15rem; width: min(100%, 19rem); margin: .9rem auto .3rem;
+  padding: .85rem 1rem; border: 1px solid #fffaf56b; border-radius: .75rem; background: #fffaf514;
+}
+.gift-account-number { font-size: 1.28rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.gift .gift-account p { margin-top: .55rem; font-size: .79rem; }
+
 
 .gallery-section { color: var(--blue); }
 .gallery-section .berries { top: -.5rem; left: -.65rem; --bloom-size: 5.8rem; --bloom-angle: rotate(75deg); }
