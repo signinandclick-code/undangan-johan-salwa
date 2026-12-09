@@ -98,44 +98,59 @@ html.cover-open { scrollbar-width: none; }
 }
 .sprig { --bloom-art: var(--sprigs); }
 .sprig::before { opacity: var(--sprig-opacity, .76); }
+.eucalyptus { --bloom-art: url("ilustrasi/daun-eukaliptus-johan-salwa.webp"); }
+.hydrangea { --bloom-art: url("ilustrasi/hortensia-biru-johan-salwa.webp"); }
+.cream-rose { --bloom-art: url("ilustrasi/mawar-krem-johan-salwa.webp"); }
+.berries { --bloom-art: url("ilustrasi/beri-biru-johan-salwa.webp"); }
 .bloom-top-left { top: -1.65rem; left: -1.45rem; transform-origin: 31% 33%; --bloom-angle: rotate(164deg); }
 .bloom-top-right { top: -1.3rem; right: -1.45rem; transform-origin: 69% 33%; --bloom-angle: scaleY(-1) rotate(-5deg); }
 .bloom-bottom-left { bottom: -1.55rem; left: -2.05rem; transform-origin: 29% 69%; --bloom-angle: scaleX(-1) rotate(4deg); }
 .bloom-bottom-right { bottom: -1.35rem; right: -1.45rem; transform-origin: 71% 69%; --bloom-angle: rotate(4deg); }
 .bloom-middle-left { top: 49%; left: -3.2rem; transform-origin: 49% 50%; --bloom-angle: scaleX(-1) rotate(-15deg); }
 .cover .bloom-top-left {
-  --bloom-size: clamp(7.5rem, 34vw, 10.1rem);
+  top: -1.1rem; left: -.92rem; --bloom-size: 7rem;
   --cover-entry: translate(-15px, -10px) rotate(-8deg) scale(.5);
 }
 .cover .bloom-top-right {
-  --bloom-size: clamp(8.5rem, 36vw, 10.9rem);
+  top: -1.22rem; right: -.8rem; --bloom-size: 7.2rem;
   --cover-entry: translate(13px, -14px) rotate(5deg) scale(.78);
 }
 .cover .bloom-bottom-right {
-  --bloom-size: clamp(11rem, 52vw, 14rem);
+  right: -.9rem; bottom: -.94rem; --bloom-size: clamp(7.5rem, 38vw, 9.3rem);
   --cover-entry: translate(12px, 21px) scale(.4);
 }
-.cover .bloom-bottom-left {
-  --bloom-size: 9.2rem;
-  --cover-entry: rotate(-20deg) scale(.58);
-  filter: opacity(.6);
-}
 .cover .sprig.bloom-top-left {
-  left: -.3rem; top: -.1rem; --bloom-size: 10.1rem; --bloom-angle: rotate(126deg);
+  left: clamp(4.5rem, 25%, 7.2rem); top: .45rem; --bloom-size: 3.95rem; --bloom-angle: rotate(126deg);
   --cover-entry: translate(-28px, 13px) rotate(-12deg) scale(.78);
 }
 .cover .sprig.bloom-top-right {
-  top: .6rem; right: -.2rem; --bloom-size: 10.5rem; --bloom-angle: scaleY(-1) rotate(23deg);
+  right: clamp(4.8rem, 25%, 7.2rem); top: .62rem; --bloom-size: 3.85rem; --bloom-angle: scaleY(-1) rotate(23deg);
   --cover-entry: translate(21px, -23px) rotate(15deg) scale(.88);
 }
 .cover .sprig.bloom-bottom-left {
-  bottom: .1rem; left: -1.4rem; --bloom-size: 10.6rem; --bloom-angle: scaleX(-1) rotate(-23deg);
+  bottom: .85rem; left: 26%; --bloom-size: clamp(3.55rem, 18vw, 4.75rem); --bloom-angle: scaleX(-1) rotate(-23deg);
   --cover-entry: translate(-14px, 24px) rotate(-16deg) scale(.9);
 }
-.cover .sprig.bloom-bottom-right {
-  bottom: .05rem; right: -.5rem; --bloom-size: 12.6rem; --bloom-angle: rotate(27deg);
-  --cover-entry: translate(23px, 9px) rotate(18deg) scale(.87);
+.cover .eucalyptus {
+  top: 5.6rem; left: .25rem; --bloom-size: 4.95rem;
+  --bloom-angle: rotate(61deg); transform-origin: left center;
 }
+.cover .hydrangea {
+  top: 5.9rem; right: .33rem; --bloom-size: 4.2rem;
+  --bloom-angle: rotate(-17deg); transform-origin: right center;
+}
+.cover .berries {
+  bottom: 2.45rem; left: 48%; --bloom-size: clamp(3.25rem, 17vw, 4.1rem);
+  --bloom-angle: scaleX(-1) rotate(14deg); transform-origin: right bottom;
+}
+.cover .cream-rose {
+  bottom: 1.7rem; left: .88rem; --bloom-size: 4.7rem;
+  --bloom-angle: rotate(-13deg); transform-origin: left bottom;
+}
+.bloom[data-reveal="leaf-unfurl"] { --bloom-entry: translate(-1.28rem, -.4rem) rotate(-23deg) scale(.8); }
+.bloom[data-reveal="petal-open"] { --bloom-entry: rotate(16deg) scale(.24); }
+.bloom[data-reveal="rose-rise"] { --bloom-entry: translateY(1.38rem) scale(.64); }
+.bloom[data-reveal="berry-swing"] { --bloom-entry: translate(.48rem, .35rem) rotate(33deg) scale(.86); }
 
 .bloom[data-reveal="branch-out"] { --bloom-entry: translate(-.5rem, .5rem) rotate(-17deg) scale(.66); }
 .bloom[data-reveal="branch-sweep"] { --bloom-entry: translate(.85rem, -.6rem) rotate(17deg) scale(.91); }
@@ -143,7 +158,8 @@ html.cover-open { scrollbar-width: none; }
 .bloom[data-reveal="branch-out"].bloom-bottom-right { --bloom-entry: translate(.7rem, .5rem) rotate(16deg) scale(.66); }
 .bloom[data-reveal="branch-sweep"].bloom-bottom-left { --bloom-entry: translate(-.8rem, .5rem) rotate(-15deg) scale(.91); }
 
-.motion .cover .sprig.shown::before, .motion .intro .sprig.shown::before {
+.motion .cover :is(.sprig, .eucalyptus, .berries).shown::before,
+.motion .intro :is(.sprig, .eucalyptus, .berries).shown::before {
   animation: flower-settle 2.6s ease-out calc(var(--reveal-delay) + .55s) 1 both;
 }
 @keyframes flower-settle {
@@ -159,11 +175,19 @@ main {
   position: relative; min-height: min(100svh, 51rem);
   padding-block: clamp(5.1rem, 11svh, 6.7rem) 4.1rem; text-align: center;
 }
-.intro-inner { display: grid; justify-items: center; gap: 1.4rem; }
+.intro-inner { position: relative; z-index: 2; display: grid; justify-items: center; gap: 1.4rem; }
 .intro-inner > .eyebrow { color: var(--blue-deep); }
-.intro .botanical-edges .sprig { --bloom-size: 8.8rem; --sprig-opacity: .6; top: .18rem; }
-.intro .botanical-edges .sprig.bloom-top-left { left: -.15rem; --bloom-angle: rotate(143deg); }
-.intro .botanical-edges .sprig.bloom-top-right { right: -.1rem; --bloom-angle: scaleY(-1) rotate(12deg); }
+.intro .botanical-edges .bloom-top-left,
+.intro .botanical-edges .bloom-top-right { --bloom-size: 6.6rem; }
+.intro .botanical-edges .sprig { --bloom-size: 4.7rem; --sprig-opacity: .67; top: -.9rem; }
+.intro .botanical-edges .sprig.bloom-top-left { left: 4.7rem; --bloom-angle: rotate(143deg); }
+.intro .botanical-edges .sprig.bloom-top-right { right: 4.85rem; --bloom-angle: scaleY(-1) rotate(12deg); }
+.intro .botanical-edges .eucalyptus {
+  top: 15rem; left: .15rem; --bloom-size: 4.1rem; --bloom-angle: rotate(66deg);
+}
+.intro .botanical-edges .hydrangea {
+  top: 12.6rem; right: .38rem; --bloom-size: 3.55rem; --bloom-angle: rotate(-19deg);
+}
 .intro-figure { position: relative; isolation: isolate; width: min(100%, 12.25rem); }
 .intro-arch, .portrait, .closing-img {
   overflow: hidden; border: 3px solid #fffaf5;
@@ -174,11 +198,13 @@ main {
 .intro-arch img, .portrait img, .closing-img img { width: 100%; height: 100%; object-fit: cover; }
 .intro-arch { aspect-ratio: 2 / 3; position: relative; z-index: 1; }
 .intro-arch img { object-position: 49% 54%; }
-.intro-figure .bloom { --bloom-size: 6.5rem; }
-.intro-figure .bloom-top-left { top: .25rem; left: -2.4rem; --bloom-angle: scaleX(-1) rotate(-28deg); }
-.intro-figure .bloom-bottom-right { bottom: .1rem; right: -2rem; z-index: 2; --bloom-angle: rotate(-6deg); }
-.intro-figure .sprig.bloom-top-left { width: 7.4rem; left: -2.6rem; top: 1.1rem; --bloom-angle: rotate(22deg); }
-.intro-figure .sprig.bloom-bottom-right { width: 7.2rem; right: -2.45rem; bottom: -.3rem; --bloom-angle: rotate(-29deg); }
+.intro-figure .bloom { --bloom-size: 5.8rem; }
+.intro-figure .bloom-top-left { top: .25rem; left: -2.35rem; --bloom-angle: scaleX(-1) rotate(-28deg); }
+.intro-figure .sprig.bloom-bottom-right {
+  width: 5.2rem; right: -4.25rem; bottom: .1rem; z-index: 2; --bloom-angle: rotate(-25deg);
+}
+.intro-figure .berries { width: 3.9rem; left: -2.95rem; bottom: .6rem; --bloom-angle: rotate(-17deg); }
+.intro-figure .cream-rose { width: 3.85rem; right: -3.4rem; bottom: 4.95rem; z-index: 2; --bloom-angle: rotate(9deg); }
 .intro-copy { display: grid; gap: .95rem; justify-items: center; width: 100%; }
 .intro-copy h2 { color: var(--blue); }
 .intro-copy h2 i, .signature i { font-style: inherit; }
@@ -202,15 +228,16 @@ main {
 .portrait img { object-position: center; }
 .couple .bloom { --bloom-size: 8rem; }
 .couple .sprig { --bloom-size: 8.6rem; --sprig-opacity: .68; }
-.couple .sprig.bloom-top-right { top: .1rem; right: -.85rem; --bloom-angle: scaleY(-1) rotate(22deg); }
-.couple .sprig.bloom-middle-left { left: -2rem; --bloom-angle: scaleX(-1) rotate(-23deg); }
 .couple .sprig.bloom-bottom-right { right: -.6rem; bottom: -.35rem; }
+.couple .eucalyptus { top: 4.3rem; right: .15rem; --bloom-size: 4.55rem; --bloom-angle: scaleX(-1) rotate(65deg); }
+.couple .hydrangea { top: 41%; left: .38rem; --bloom-size: 3.9rem; --bloom-angle: rotate(22deg); }
+
 
 .schedule-banner { position: relative; isolation: isolate; padding: 2.8rem 1.25rem 3rem; background: var(--blue-deep); color: var(--paper); text-align: center; }
 .schedule-banner .botanical-edges { z-index: -1; }
 .schedule-banner .sprig { --bloom-size: 7.35rem; --sprig-opacity: .6; }
 .schedule-banner .sprig.bloom-top-left { top: -.8rem; left: -.6rem; }
-.schedule-banner .sprig.bloom-bottom-right { bottom: -.55rem; right: -.7rem; }
+.schedule-banner .cream-rose { bottom: -1.05rem; right: -.55rem; --bloom-size: 5.05rem; }
 .schedule-banner p { margin-top: .7rem; font-size: .83rem; }
 .schedule .section { padding-block: 2.1rem 2.8rem; }
 .event-grid { display: grid; gap: 1.5rem; }
@@ -238,7 +265,8 @@ main {
 .gift details[open] summary span { transform: rotate(180deg); }
 
 .gallery-section { color: var(--blue); }
-.gallery-section .sprig { --bloom-size: 7.5rem; --sprig-opacity: .65; }
+.gallery-section .berries { top: -.5rem; left: -.65rem; --bloom-size: 5.8rem; --bloom-angle: rotate(75deg); }
+.gallery-section .hydrangea { top: -.3rem; right: -.75rem; --bloom-size: 5rem; --bloom-angle: rotate(-14deg); }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
 .gallery a {
   overflow: hidden; display: block; aspect-ratio: 3 / 4; border: 2px solid #fffaf5;
@@ -250,8 +278,8 @@ main {
 .closing { display: grid; justify-items: center; gap: 1.75rem; text-align: center; padding-inline: 1.5rem; isolation: isolate; }
 .closing-img { width: min(64vw, 12.5rem); aspect-ratio: 4 / 5; position: relative; z-index: 2; }
 .closing-img img { object-position: 50% 48%; }
-.closing .sprig { --bloom-size: 10.6rem; top: -.65rem; }
-.closing .sprig.bloom-bottom-right { top: auto; right: -.5rem; bottom: -.5rem; --bloom-angle: rotate(22deg); }
+.closing .sprig { --bloom-size: 6.85rem; top: 4.45rem; }
+.closing .sprig.bloom-bottom-right { top: auto; right: .1rem; bottom: 4.15rem; --bloom-angle: rotate(22deg); }
 .closing-copy { display: grid; justify-items: center; gap: .85rem; position: relative; z-index: 2; }
 .signature { font: 2.7rem/1.1 var(--script); color: var(--blue); }
 
