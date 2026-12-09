@@ -26,6 +26,8 @@
   --muted: #514d51;
   --paper-art: url("ilustrasi/kertas-akwarel-johan-salwa.webp");
   --flowers: url("ilustrasi/karangan-bunga-biru-johan-salwa.webp");
+  --sprigs: url("ilustrasi/tangkai-bunga-biru-johan-salwa.webp");
+  --scroll-paper: url("ilustrasi/tekstur-kertas-gulir-johan-salwa.webp");
   --script: "Great Vibes", "Cormorant Garamond", Georgia, serif;
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "DM Sans", system-ui, sans-serif;
@@ -91,21 +93,67 @@ html.cover-open { scrollbar-width: none; }
 .bloom { position: absolute; display: block; width: var(--bloom-size, 9.5rem); aspect-ratio: 1; }
 .bloom::before {
   content: ""; display: block; width: 100%; height: 100%;
-  background: var(--flowers) center / contain no-repeat;
+  background: var(--bloom-art, var(--flowers)) center / contain no-repeat;
   transform: var(--bloom-angle, none);
 }
+.sprig { --bloom-art: var(--sprigs); }
+.sprig::before { opacity: var(--sprig-opacity, .76); }
 .bloom-top-left { top: -1.65rem; left: -1.45rem; transform-origin: 31% 33%; --bloom-angle: rotate(164deg); }
 .bloom-top-right { top: -1.3rem; right: -1.45rem; transform-origin: 69% 33%; --bloom-angle: scaleY(-1) rotate(-5deg); }
 .bloom-bottom-left { bottom: -1.55rem; left: -2.05rem; transform-origin: 29% 69%; --bloom-angle: scaleX(-1) rotate(4deg); }
 .bloom-bottom-right { bottom: -1.35rem; right: -1.45rem; transform-origin: 71% 69%; --bloom-angle: rotate(4deg); }
 .bloom-middle-left { top: 49%; left: -3.2rem; transform-origin: 49% 50%; --bloom-angle: scaleX(-1) rotate(-15deg); }
-.cover .bloom-top-left { --bloom-size: clamp(7.5rem, 34vw, 10.1rem); }
-.cover .bloom-top-right { --bloom-size: clamp(8.5rem, 36vw, 10.9rem); }
-.cover .bloom-bottom-right { --bloom-size: clamp(11rem, 52vw, 14rem); }
-.cover .bloom-bottom-left { --bloom-size: 7rem; filter: opacity(.38); }
+.cover .bloom-top-left {
+  --bloom-size: clamp(7.5rem, 34vw, 10.1rem);
+  --cover-entry: translate(-15px, -10px) rotate(-8deg) scale(.5);
+}
+.cover .bloom-top-right {
+  --bloom-size: clamp(8.5rem, 36vw, 10.9rem);
+  --cover-entry: translate(13px, -14px) rotate(5deg) scale(.78);
+}
+.cover .bloom-bottom-right {
+  --bloom-size: clamp(11rem, 52vw, 14rem);
+  --cover-entry: translate(12px, 21px) scale(.4);
+}
+.cover .bloom-bottom-left {
+  --bloom-size: 9.2rem;
+  --cover-entry: rotate(-20deg) scale(.58);
+  filter: opacity(.6);
+}
+.cover .sprig.bloom-top-left {
+  left: -.3rem; top: -.1rem; --bloom-size: 10.1rem; --bloom-angle: rotate(126deg);
+  --cover-entry: translate(-28px, 13px) rotate(-12deg) scale(.78);
+}
+.cover .sprig.bloom-top-right {
+  top: .6rem; right: -.2rem; --bloom-size: 10.5rem; --bloom-angle: scaleY(-1) rotate(23deg);
+  --cover-entry: translate(21px, -23px) rotate(15deg) scale(.88);
+}
+.cover .sprig.bloom-bottom-left {
+  bottom: .1rem; left: -1.4rem; --bloom-size: 10.6rem; --bloom-angle: scaleX(-1) rotate(-23deg);
+  --cover-entry: translate(-14px, 24px) rotate(-16deg) scale(.9);
+}
+.cover .sprig.bloom-bottom-right {
+  bottom: .05rem; right: -.5rem; --bloom-size: 12.6rem; --bloom-angle: rotate(27deg);
+  --cover-entry: translate(23px, 9px) rotate(18deg) scale(.87);
+}
+
+.bloom[data-reveal="branch-out"] { --bloom-entry: translate(-.5rem, .5rem) rotate(-17deg) scale(.66); }
+.bloom[data-reveal="branch-sweep"] { --bloom-entry: translate(.85rem, -.6rem) rotate(17deg) scale(.91); }
+.bloom[data-reveal="branch-out"].bloom-top-right,
+.bloom[data-reveal="branch-out"].bloom-bottom-right { --bloom-entry: translate(.7rem, .5rem) rotate(16deg) scale(.66); }
+.bloom[data-reveal="branch-sweep"].bloom-bottom-left { --bloom-entry: translate(-.8rem, .5rem) rotate(-15deg) scale(.91); }
+
+.motion .cover .sprig.shown::before, .motion .intro .sprig.shown::before {
+  animation: flower-settle 2.6s ease-out calc(var(--reveal-delay) + .55s) 1 both;
+}
+@keyframes flower-settle {
+  0%, 100% { transform: var(--bloom-angle, none); }
+  46% { transform: var(--bloom-angle, none) rotate(4deg) translateY(-2px); }
+  73% { transform: var(--bloom-angle, none) rotate(-1.5deg); }
+}
 
 main {
-  color: var(--ink); overflow: clip; background: var(--paper) var(--paper-art) center top / 100% auto repeat-y;
+  color: var(--ink); overflow: clip; background: var(--paper) var(--scroll-paper) center top / 100% auto repeat-y;
 }
 .intro {
   position: relative; min-height: min(100svh, 51rem);
@@ -113,6 +161,9 @@ main {
 }
 .intro-inner { display: grid; justify-items: center; gap: 1.4rem; }
 .intro-inner > .eyebrow { color: var(--blue-deep); }
+.intro .botanical-edges .sprig { --bloom-size: 8.8rem; --sprig-opacity: .6; top: .18rem; }
+.intro .botanical-edges .sprig.bloom-top-left { left: -.15rem; --bloom-angle: rotate(143deg); }
+.intro .botanical-edges .sprig.bloom-top-right { right: -.1rem; --bloom-angle: scaleY(-1) rotate(12deg); }
 .intro-figure { position: relative; isolation: isolate; width: min(100%, 12.25rem); }
 .intro-arch, .portrait, .closing-img {
   overflow: hidden; border: 3px solid #fffaf5;
@@ -126,6 +177,8 @@ main {
 .intro-figure .bloom { --bloom-size: 6.5rem; }
 .intro-figure .bloom-top-left { top: .25rem; left: -2.4rem; --bloom-angle: scaleX(-1) rotate(-28deg); }
 .intro-figure .bloom-bottom-right { bottom: .1rem; right: -2rem; z-index: 2; --bloom-angle: rotate(-6deg); }
+.intro-figure .sprig.bloom-top-left { width: 7.4rem; left: -2.6rem; top: 1.1rem; --bloom-angle: rotate(22deg); }
+.intro-figure .sprig.bloom-bottom-right { width: 7.2rem; right: -2.45rem; bottom: -.3rem; --bloom-angle: rotate(-29deg); }
 .intro-copy { display: grid; gap: .95rem; justify-items: center; width: 100%; }
 .intro-copy h2 { color: var(--blue); }
 .intro-copy h2 i, .signature i { font-style: inherit; }
@@ -148,8 +201,16 @@ main {
 .portrait { width: min(65vw, 12.2rem); aspect-ratio: 4 / 5; position: relative; z-index: 1; }
 .portrait img { object-position: center; }
 .couple .bloom { --bloom-size: 8rem; }
+.couple .sprig { --bloom-size: 8.6rem; --sprig-opacity: .68; }
+.couple .sprig.bloom-top-right { top: .1rem; right: -.85rem; --bloom-angle: scaleY(-1) rotate(22deg); }
+.couple .sprig.bloom-middle-left { left: -2rem; --bloom-angle: scaleX(-1) rotate(-23deg); }
+.couple .sprig.bloom-bottom-right { right: -.6rem; bottom: -.35rem; }
 
-.schedule-banner { padding: 2.8rem 1.25rem 3rem; background: var(--blue-deep); color: var(--paper); text-align: center; }
+.schedule-banner { position: relative; isolation: isolate; padding: 2.8rem 1.25rem 3rem; background: var(--blue-deep); color: var(--paper); text-align: center; }
+.schedule-banner .botanical-edges { z-index: -1; }
+.schedule-banner .sprig { --bloom-size: 7.35rem; --sprig-opacity: .6; }
+.schedule-banner .sprig.bloom-top-left { top: -.8rem; left: -.6rem; }
+.schedule-banner .sprig.bloom-bottom-right { bottom: -.55rem; right: -.7rem; }
 .schedule-banner p { margin-top: .7rem; font-size: .83rem; }
 .schedule .section { padding-block: 2.1rem 2.8rem; }
 .event-grid { display: grid; gap: 1.5rem; }
@@ -177,6 +238,7 @@ main {
 .gift details[open] summary span { transform: rotate(180deg); }
 
 .gallery-section { color: var(--blue); }
+.gallery-section .sprig { --bloom-size: 7.5rem; --sprig-opacity: .65; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
 .gallery a {
   overflow: hidden; display: block; aspect-ratio: 3 / 4; border: 2px solid #fffaf5;
@@ -188,6 +250,8 @@ main {
 .closing { display: grid; justify-items: center; gap: 1.75rem; text-align: center; padding-inline: 1.5rem; isolation: isolate; }
 .closing-img { width: min(64vw, 12.5rem); aspect-ratio: 4 / 5; position: relative; z-index: 2; }
 .closing-img img { object-position: 50% 48%; }
+.closing .sprig { --bloom-size: 10.6rem; top: -.65rem; }
+.closing .sprig.bloom-bottom-right { top: auto; right: -.5rem; bottom: -.5rem; --bloom-angle: rotate(22deg); }
 .closing-copy { display: grid; justify-items: center; gap: .85rem; position: relative; z-index: 2; }
 .signature { font: 2.7rem/1.1 var(--script); color: var(--blue); }
 
@@ -197,12 +261,20 @@ main {
   border: 2px solid var(--blue); border-radius: 50%; background: var(--paper); color: var(--blue);
   padding: 0; font: 600 1.15rem/1 var(--sans);
 }
+.music-toggle .music-wave { display: none; }
+.music-toggle[aria-pressed="true"] { background: var(--blue); color: var(--paper); }
+.music-toggle[aria-pressed="true"] .music-note { display: none; }
+.music-toggle[aria-pressed="true"] .music-wave {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: .18rem;
+}
+.music-wave i { width: .15rem; height: .85rem; border-radius: .2rem; background: currentColor; }
+.music-wave i:nth-child(odd) { height: .56rem; }
+.motion .music-wave i { animation: music-wave .85s ease-in-out infinite alternate; }
+.motion .music-wave i:nth-child(2) { animation-delay: -.3s; }
+.motion .music-wave i:nth-child(3) { animation-delay: -.55s; }
+@keyframes music-wave { from { transform: scaleY(.5); } to { transform: scaleY(1.3); } }
 dialog { border: 1px solid #dcd0c1; border-radius: .65rem; background: var(--paper); color: var(--ink); padding: 0; }
 dialog::backdrop { background: #101c2cda; }
-.music-dialog { padding: 1.7rem 1.25rem 1.3rem; width: min(29rem, calc(100vw - 3rem)); }
-.music-dialog h2 { color: var(--blue); }
-.music-dialog p { margin: .4rem 0 1rem; }
-.music-dialog iframe { width: 100%; height: 175px; border: 0; }
 .close, .photo-arrow { border: 0; border-radius: 50%; min-width: 44px; min-height: 44px; font-size: 1.55rem; color: var(--paper); background: var(--blue-deep); line-height: 1; }
 .close { position: absolute; right: .5rem; top: .5rem; z-index: 1; }
 .photo-dialog { width: min(52rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); background: #172738; color: var(--paper); }
@@ -228,7 +300,7 @@ dialog::backdrop { background: #101c2cda; }
 .motion [data-reveal="zoom-up"]:not(.shown):not(:focus) { transform: scale(.01); }
 .motion [data-reveal="zoom-up"] { transform-origin: top center; }
 .motion [data-reveal="zoom-out"]:not(.shown):not(:focus) { transform: scale(1.22); }
-.motion [data-reveal="corner"]:not(.shown):not(:focus) { transform: scale(.01); }
+.motion .bloom[data-reveal]:not(.shown) { transform: var(--cover-entry, var(--bloom-entry, scale(.01))); }
 
 @media (max-width: 340px) {
   .container { width: calc(100% - 2.2rem); }
@@ -236,5 +308,6 @@ dialog::backdrop { background: #101c2cda; }
   .intro-figure { width: 10.7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .motion .music-wave i { animation: none; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; transition-delay: 0ms !important; }
 }

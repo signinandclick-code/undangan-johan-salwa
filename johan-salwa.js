@@ -5,6 +5,7 @@ const cover = document.querySelector("#sampul");
 const invitation = document.querySelector("#undangan");
 const openButton = document.querySelector("#buka");
 const musicButton = document.querySelector("#musik");
+const weddingTrack = document.querySelector("#lagu-undangan");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const guestParam = new URLSearchParams(location.search).get("to")?.trim();
 
@@ -24,6 +25,9 @@ let observer;
 const motionSupported = !reducedMotion.matches && "IntersectionObserver" in window;
 if (motionSupported) {
   root.classList.add("motion");
+  cover.addEventListener("animationend", (event) => {
+    if (event.target === cover && event.animationName === "cover-open") cover.hidden = true;
+  });
   observer = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
       if (target.contains(document.activeElement)) continue;
@@ -52,13 +56,13 @@ openButton.addEventListener("click", (event) => {
   if (!invitation.hidden) return;
   if (motionSupported && !reducedMotion.matches) {
     cover.classList.add("opening");
-    cover.addEventListener("animationend", () => { cover.hidden = true; }, { once: true });
   } else {
     cover.hidden = true;
   }
   cover.inert = true;
   invitation.hidden = false;
   musicButton.hidden = false;
+  playMusic();
   root.classList.remove("cover-open");
   window.scrollTo(0, 0);
   invitation.focus({ preventScroll: true });
@@ -83,17 +87,26 @@ if (Date.now() < receptionTime) {
   }, 1000);
 }
 
-const musicDialog = document.querySelector("#pemutar");
-const audioSlot = document.querySelector("#audio-slot");
+function updateMusicButton() {
+  const playing = !weddingTrack.paused;
+  musicButton.setAttribute("aria-pressed", String(playing));
+  musicButton.title = playing ? "Jeda Restu — Syahrini" : "Putar Restu — Syahrini";
+}
+
+function playMusic() {
+  weddingTrack.play().catch(updateMusicButton);
+}
+
+weddingTrack.addEventListener("playing", updateMusicButton);
+weddingTrack.addEventListener("pause", updateMusicButton);
+weddingTrack.addEventListener("error", updateMusicButton);
 musicButton.addEventListener("click", () => {
-  const player = document.createElement("iframe");
-  player.title = "Restu oleh Syahrini di Apple Music";
-  player.allow = "autoplay; encrypted-media";
-  player.src = "https://embed.music.apple.com/id/album/restu-single/1456985518";
-  audioSlot.replaceChildren(player);
-  musicDialog.showModal();
+  if (weddingTrack.paused) {
+    playMusic();
+  } else {
+    weddingTrack.pause();
+  }
 });
-musicDialog.addEventListener("close", () => audioSlot.replaceChildren());
 
 const photoDialog = document.querySelector("#foto-besar");
 const dialogImage = photoDialog.querySelector("img");
