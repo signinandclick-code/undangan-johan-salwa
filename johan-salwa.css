@@ -107,46 +107,44 @@ html.cover-open { scrollbar-width: none; }
 .bloom-bottom-left { bottom: -1.55rem; left: -2.05rem; transform-origin: 29% 69%; --bloom-angle: scaleX(-1) rotate(4deg); }
 .bloom-bottom-right { bottom: -1.35rem; right: -1.45rem; transform-origin: 71% 69%; --bloom-angle: rotate(4deg); }
 .bloom-middle-left { top: 49%; left: -3.2rem; transform-origin: 49% 50%; --bloom-angle: scaleX(-1) rotate(-15deg); }
-.cover .bloom-top-left {
-  top: -1.1rem; left: -.92rem; --bloom-size: 7rem;
-  --cover-entry: translate(-15px, -10px) rotate(-8deg) scale(.5);
+.bouquet { position: absolute; pointer-events: none; }
+.cover-bouquet-left, .cover-bouquet-right {
+  top: 0; width: clamp(7.7rem, 39%, 10rem); height: 8.3rem;
 }
-.cover .bloom-top-right {
-  top: -1.22rem; right: -.8rem; --bloom-size: 7.2rem;
-  --cover-entry: translate(13px, -14px) rotate(5deg) scale(.78);
+.cover-bouquet-left { left: 0; }
+.cover-bouquet-right { right: 0; }
+.cover-bouquet-foot { right: 0; bottom: 0; width: clamp(10.2rem, 53%, 13rem); height: 9.2rem; }
+.cover-bouquet-left .cluster-flower {
+  top: -1.35rem; left: -1.5rem; --bloom-size: 7.7rem; --bloom-angle: rotate(164deg);
 }
-.cover .bloom-bottom-right {
-  right: -.9rem; bottom: -.94rem; --bloom-size: clamp(7.5rem, 38vw, 9.3rem);
-  --cover-entry: translate(12px, 21px) scale(.4);
+.cover-bouquet-left .eucalyptus {
+  left: -.85rem; top: 1.65rem; --bloom-size: 5.85rem; --bloom-angle: rotate(105deg);
 }
-.cover .sprig.bloom-top-left {
-  left: clamp(4.5rem, 25%, 7.2rem); top: .45rem; --bloom-size: 3.95rem; --bloom-angle: rotate(126deg);
-  --cover-entry: translate(-28px, 13px) rotate(-12deg) scale(.78);
+.cover-bouquet-left .sprig {
+  left: 1.15rem; top: -1.65rem; --bloom-size: 6.35rem; --bloom-angle: rotate(139deg);
 }
-.cover .sprig.bloom-top-right {
-  right: clamp(4.8rem, 25%, 7.2rem); top: .62rem; --bloom-size: 3.85rem; --bloom-angle: scaleY(-1) rotate(23deg);
-  --cover-entry: translate(21px, -23px) rotate(15deg) scale(.88);
+.cover-bouquet-right .cluster-flower {
+  top: -1.25rem; right: -1.35rem; --bloom-size: 7.8rem; --bloom-angle: scaleY(-1) rotate(-5deg);
 }
-.cover .sprig.bloom-bottom-left {
-  bottom: .85rem; left: 26%; --bloom-size: clamp(3.55rem, 18vw, 4.75rem); --bloom-angle: scaleX(-1) rotate(-23deg);
-  --cover-entry: translate(-14px, 24px) rotate(-16deg) scale(.9);
+.cover-bouquet-right .sprig {
+  right: 1.15rem; top: -1.75rem; --bloom-size: 6.35rem; --bloom-angle: scaleY(-1) rotate(21deg);
 }
-.cover .eucalyptus {
-  top: 5.6rem; left: .25rem; --bloom-size: 4.95rem;
-  --bloom-angle: rotate(61deg); transform-origin: left center;
+.cover-bouquet-right .hydrangea {
+  right: -.35rem; top: 2rem; --bloom-size: 4.1rem; --bloom-angle: rotate(-15deg);
 }
-.cover .hydrangea {
-  top: 5.9rem; right: .33rem; --bloom-size: 4.2rem;
-  --bloom-angle: rotate(-17deg); transform-origin: right center;
+.cover-bouquet-foot .cluster-flower {
+  right: -1.15rem; bottom: -1.15rem; --bloom-size: clamp(8.9rem, 42vw, 11rem);
 }
-.cover .berries {
-  bottom: 2.45rem; left: 48%; --bloom-size: clamp(3.25rem, 17vw, 4.1rem);
-  --bloom-angle: scaleX(-1) rotate(14deg); transform-origin: right bottom;
+.cover-bouquet-foot .berries {
+  right: 3.95rem; bottom: 1.1rem; --bloom-size: 5.1rem; --bloom-angle: rotate(-33deg);
 }
-.cover .cream-rose {
-  bottom: 1.7rem; left: .88rem; --bloom-size: 4.7rem;
-  --bloom-angle: rotate(-13deg); transform-origin: left bottom;
+.cover-bouquet-foot .sprig {
+  right: -.05rem; bottom: 3.6rem; --bloom-size: 6.6rem; --bloom-angle: rotate(23deg);
 }
+.cover-bouquet-foot .cream-rose {
+  right: 4.05rem; bottom: .1rem; --bloom-size: 4.3rem; --bloom-angle: rotate(-13deg);
+}
+
 .bloom[data-reveal="leaf-unfurl"] { --bloom-entry: translate(-1.28rem, -.4rem) rotate(-23deg) scale(.8); }
 .bloom[data-reveal="petal-open"] { --bloom-entry: rotate(16deg) scale(.24); }
 .bloom[data-reveal="rose-rise"] { --bloom-entry: translateY(1.38rem) scale(.64); }
@@ -158,14 +156,30 @@ html.cover-open { scrollbar-width: none; }
 .bloom[data-reveal="branch-out"].bloom-bottom-right { --bloom-entry: translate(.7rem, .5rem) rotate(16deg) scale(.66); }
 .bloom[data-reveal="branch-sweep"].bloom-bottom-left { --bloom-entry: translate(-.8rem, .5rem) rotate(-15deg) scale(.91); }
 
-.motion .cover :is(.sprig, .eucalyptus, .berries).shown::before,
-.motion .intro :is(.sprig, .eucalyptus, .berries).shown::before {
-  animation: flower-settle 2.6s ease-out calc(var(--reveal-delay) + .55s) 1 both;
+.bloom { --sway: 4deg; --sway-period: 6s; --stem-x: 33%; --stem-y: 39%; }
+.sprig { --sway: 7deg; --sway-period: 5.4s; --stem-x: 34%; --stem-y: 42%; }
+.eucalyptus { --sway: 8deg; --sway-period: 6.15s; --stem-x: -35%; --stem-y: 40%; }
+.hydrangea { --sway: 4deg; --sway-period: 5.8s; --stem-x: -7%; --stem-y: 37%; }
+.berries { --sway: 8deg; --sway-period: 5.25s; --stem-x: -31%; --stem-y: 38%; }
+.cream-rose { --sway: 3.6deg; --sway-period: 6.45s; --stem-x: 4%; --stem-y: 38%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion .bloom.shown::before {
+    animation: flower-sway var(--sway-period) ease-in-out calc(var(--reveal-delay) + 1.6s) infinite;
+  }
 }
-@keyframes flower-settle {
-  0%, 100% { transform: var(--bloom-angle, none); }
-  46% { transform: var(--bloom-angle, none) rotate(4deg) translateY(-2px); }
-  73% { transform: var(--bloom-angle, none) rotate(-1.5deg); }
+@keyframes flower-sway {
+  0%, 52%, 100% { transform: var(--bloom-angle, rotate(0deg)); }
+  26% {
+    transform: var(--bloom-angle, rotate(0deg))
+      translate(var(--stem-x), var(--stem-y)) rotate(var(--sway))
+      translate(calc(0% - var(--stem-x)), calc(0% - var(--stem-y)));
+  }
+  77% {
+    transform: var(--bloom-angle, rotate(0deg))
+      translate(var(--stem-x), var(--stem-y)) rotate(calc(var(--sway) * -.72))
+      translate(calc(0% - var(--stem-x)), calc(0% - var(--stem-y)));
+  }
 }
 
 main {
@@ -177,18 +191,8 @@ main {
 }
 .intro-inner { position: relative; z-index: 2; display: grid; justify-items: center; gap: 1.4rem; }
 .intro-inner > .eyebrow { color: var(--blue-deep); }
-.intro .botanical-edges .bloom-top-left,
-.intro .botanical-edges .bloom-top-right { --bloom-size: 6.6rem; }
-.intro .botanical-edges .sprig { --bloom-size: 4.7rem; --sprig-opacity: .67; top: -.9rem; }
-.intro .botanical-edges .sprig.bloom-top-left { left: 4.7rem; --bloom-angle: rotate(143deg); }
-.intro .botanical-edges .sprig.bloom-top-right { right: 4.85rem; --bloom-angle: scaleY(-1) rotate(12deg); }
-.intro .botanical-edges .eucalyptus {
-  top: 15rem; left: .15rem; --bloom-size: 4.1rem; --bloom-angle: rotate(66deg);
-}
-.intro .botanical-edges .hydrangea {
-  top: 12.6rem; right: .38rem; --bloom-size: 3.55rem; --bloom-angle: rotate(-19deg);
-}
-.intro-figure { position: relative; isolation: isolate; width: min(100%, 12.25rem); }
+.intro .botanical-edges .bloom { --bloom-size: 6.5rem; }
+.intro-figure { position: relative; isolation: isolate; width: min(57vw, 13.25rem, 100%); }
 .intro-arch, .portrait, .closing-img {
   overflow: hidden; border: 3px solid #fffaf5;
   box-shadow: 0 .45rem 1rem #302f362d;
@@ -196,15 +200,30 @@ main {
   background: #e5dfd4;
 }
 .intro-arch img, .portrait img, .closing-img img { width: 100%; height: 100%; object-fit: cover; }
-.intro-arch { aspect-ratio: 2 / 3; position: relative; z-index: 1; }
+.intro-arch { aspect-ratio: 2 / 3; position: relative; z-index: 1; border-radius: 999px; }
 .intro-arch img { object-position: 49% 54%; }
-.intro-figure .bloom { --bloom-size: 5.8rem; }
-.intro-figure .bloom-top-left { top: .25rem; left: -2.35rem; --bloom-angle: scaleX(-1) rotate(-28deg); }
-.intro-figure .sprig.bloom-bottom-right {
-  width: 5.2rem; right: -4.25rem; bottom: .1rem; z-index: 2; --bloom-angle: rotate(-25deg);
+.frame-bouquet-left { top: .55rem; left: -3.1rem; width: 7.3rem; height: 9rem; }
+.frame-bouquet-left .eucalyptus {
+  left: -.7rem; top: -.1rem; --bloom-size: 7.8rem; --bloom-angle: scaleX(-1) rotate(9deg);
 }
-.intro-figure .berries { width: 3.9rem; left: -2.95rem; bottom: .6rem; --bloom-angle: rotate(-17deg); }
-.intro-figure .cream-rose { width: 3.85rem; right: -3.4rem; bottom: 4.95rem; z-index: 2; --bloom-angle: rotate(9deg); }
+.frame-bouquet-left .sprig {
+  left: .1rem; top: 2.25rem; --bloom-size: 6rem; --bloom-angle: rotate(11deg);
+}
+.frame-bouquet-right {
+  right: -2.35rem; bottom: .2rem; width: 7.8rem; height: 7.6rem; z-index: 2;
+}
+.frame-bouquet-right .berries {
+  right: .02rem; bottom: 2.25rem; --bloom-size: 4.6rem; --bloom-angle: rotate(-21deg);
+}
+.frame-bouquet-right .sprig {
+  right: -.26rem; bottom: 2.05rem; --bloom-size: 5.4rem; --bloom-angle: rotate(54deg);
+}
+.frame-bouquet-right .cluster-flower {
+  right: .06rem; bottom: -.37rem; --bloom-size: 7.05rem; --bloom-angle: rotate(-10deg);
+}
+.frame-bouquet-right .hydrangea {
+  right: -.05rem; bottom: .05rem; --bloom-size: 3.5rem; --bloom-angle: rotate(12deg);
+}
 .intro-copy { display: grid; gap: .95rem; justify-items: center; width: 100%; }
 .intro-copy h2 { color: var(--blue); }
 .intro-copy h2 i, .signature i { font-style: inherit; }
@@ -239,7 +258,7 @@ main {
 .schedule-banner .sprig.bloom-top-left { top: -.8rem; left: -.6rem; }
 .schedule-banner .cream-rose { bottom: -1.05rem; right: -.55rem; --bloom-size: 5.05rem; }
 .schedule-banner p { margin-top: .7rem; font-size: .83rem; }
-.schedule .section { padding-block: 2.1rem 2.8rem; }
+.schedule .section { padding-block: 2.1rem 1.55rem; }
 .event-grid { display: grid; gap: 1.5rem; }
 .event {
   display: grid; justify-items: center; gap: .82rem; text-align: center;
@@ -252,6 +271,28 @@ main {
 .event a { margin-top: .2rem; }
 .dress { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; color: var(--blue-deep); font-size: .83rem; }
 .dress span { width: .75rem; aspect-ratio: 1; border-radius: 50%; background: #750f2d; }
+
+.schedule-flowers {
+  position: relative; height: clamp(10rem, 43vw, 11.1rem); pointer-events: none; overflow: hidden;
+}
+.schedule-flowers .bouquet { bottom: 0; width: 48%; height: 100%; }
+.schedule-bouquet-left { left: 0; }
+.schedule-bouquet-right { right: 0; transform: scaleX(-1); }
+.schedule-flowers .eucalyptus {
+  left: -.4rem; bottom: 3rem; --bloom-size: 6.7rem; --bloom-angle: rotate(-46deg);
+}
+.schedule-flowers .sprig {
+  left: 1.65rem; bottom: 1.65rem; --bloom-size: 6.9rem; --bloom-angle: scaleX(-1) rotate(12deg);
+}
+.schedule-flowers .berries {
+  left: 3.15rem; bottom: .4rem; --bloom-size: 4.9rem; --bloom-angle: rotate(10deg);
+}
+.schedule-flowers .cluster-flower {
+  left: -.95rem; bottom: -.5rem; --bloom-size: 8.55rem; --bloom-angle: scaleX(-1) rotate(4deg);
+}
+.schedule-flowers .hydrangea {
+  left: 3.03rem; bottom: -.37rem; --bloom-size: 3.9rem; --bloom-angle: rotate(-14deg);
+}
 
 .gift { color: var(--paper); background: var(--blue-deep); text-align: center; }
 .gift .container { position: relative; z-index: 2; }
@@ -274,6 +315,43 @@ main {
 }
 .gallery img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 53%; transition: transform .3s ease; }
 .gallery a:hover img { transform: scale(1.04); }
+
+.guestbook { color: #fffaf5; background: var(--blue-deep); }
+.guestbook .section-head p { color: #f1e7da; font-size: .88rem; }
+.guestbook form { display: grid; gap: .55rem; }
+.guestbook input:not([type="radio"]), .guestbook textarea {
+  width: 100%; padding: .8rem .85rem;
+  border: 1px solid #d6cec4; border-radius: .57rem;
+  background: #fffdf8; color: var(--ink);
+  font: 1rem/1.45 var(--sans);
+}
+.guestbook textarea { min-height: 7rem; resize: vertical; }
+.guestbook label, .guestbook legend { font-weight: 600; }
+.guestbook fieldset { margin: .45rem 0 0; padding: 0; border: 0; }
+.guestbook legend { padding: 0; margin-bottom: .48rem; }
+.attendance-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.attendance-options label { position: relative; cursor: pointer; }
+.attendance-options span {
+  display: grid; place-items: center; min-height: 46px; padding: .45rem .25rem;
+  text-align: center; border: 2px solid #ded5c7; border-radius: 2rem;
+  color: var(--blue-deep); background: #fffaf5;
+}
+.attendance-options input:checked + span { border-color: #efcf83; background: #efcf83; }
+.attendance-options input:focus-visible + span { outline: 2px solid #fffaf5; outline-offset: 3px; }
+.wish-note { font-size: .74rem; color: #e6dece; }
+.wish-send { border-radius: .55rem; margin-top: .2rem; background: #efcf83; color: #222c40; font-weight: 600; }
+.wish-send:hover { background: #f2da9e; }
+.wish-send:disabled { opacity: .7; cursor: wait; }
+.wish-feedback { font-size: .82rem; }
+.wish-feedback:empty { display: none; }
+.wishes { list-style: none; margin: 1.2rem 0 .4rem; padding: 0; }
+.wishes li { border-top: 1px solid #ffffff2d; padding-block: .9rem; }
+.wish-header { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .6rem; overflow-wrap: anywhere; }
+.wish-attendance { border-radius: 1rem; padding: .07rem .55rem; background: #dceede; color: #214728; font-size: .71rem; }
+.wish-attendance[data-attendance="tidak-hadir"] { background: #f3dedc; color: #6a2a27; }
+.wishes time { font-size: .73rem; color: #e6dece; }
+.wishes li p { margin-top: .35rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wishes-more { border-color: #9daaba; margin-top: .35rem; width: 100%; }
 
 .closing { display: grid; justify-items: center; gap: 1.75rem; text-align: center; padding-inline: 1.5rem; isolation: isolate; }
 .closing-img { width: min(64vw, 12.5rem); aspect-ratio: 4 / 5; position: relative; z-index: 2; }
@@ -328,7 +406,7 @@ dialog::backdrop { background: #101c2cda; }
 .motion [data-reveal="zoom-up"]:not(.shown):not(:focus) { transform: scale(.01); }
 .motion [data-reveal="zoom-up"] { transform-origin: top center; }
 .motion [data-reveal="zoom-out"]:not(.shown):not(:focus) { transform: scale(1.22); }
-.motion .bloom[data-reveal]:not(.shown) { transform: var(--cover-entry, var(--bloom-entry, scale(.01))); }
+.motion .bloom[data-reveal]:not(.shown) { transform: var(--bloom-entry, scale(.01)); }
 
 @media (max-width: 340px) {
   .container { width: calc(100% - 2.2rem); }
