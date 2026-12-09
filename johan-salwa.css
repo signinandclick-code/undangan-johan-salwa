@@ -369,6 +369,7 @@ main {
 .closing .sprig.bloom-bottom-right { top: auto; right: .1rem; bottom: 4.15rem; --bloom-angle: rotate(22deg); }
 .closing-copy { display: grid; justify-items: center; gap: .85rem; position: relative; z-index: 2; }
 .signature { font: 2.7rem/1.1 var(--script); color: var(--blue); }
+.closing-credit { margin-top: .75rem; color: var(--muted); font-size: .73rem; font-weight: 600; letter-spacing: .06em; }
 
 .music-toggle {
   position: fixed; z-index: 3; right: max(.75rem, calc((100% - var(--frame)) / 2 + .75rem), env(safe-area-inset-right));
